@@ -1,0 +1,9 @@
+node_modules/
+log/
+logs/
+tests/log/
+tests/selenium/
+.env
+browserstack*.log
+browserstack.err
+local.log
