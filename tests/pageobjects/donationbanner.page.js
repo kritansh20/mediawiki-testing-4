@@ -146,8 +146,8 @@ class DonationBannerPage extends Page {
 		await this.submitAndWaitForReload( this.campaignSubmit );
 	}
 
-	async archiveCampaign( campaign ) {
-		await this.openCampaign( campaign );
+	async archiveCampaign( campaign, bannerName ) {
+		await this.openCampaign( campaign, bannerName );
 		if ( await this.enabled.isSelected() ) {
 			await this.enabled.click();
 		}

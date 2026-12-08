@@ -27,7 +27,7 @@ describe( 'Donation banners', () => {
 	after( async () => {
 		await browser.reloadSession();
 		await LoginPage.loginAdmin();
-		await DonationBannerPage.archiveCampaign( campaign );
+		await DonationBannerPage.archiveCampaign( campaign, bannerName );
 	} );
 
 	it( 'should show the campaign banner to an anonymous visitor on the Main Page', async () => {
