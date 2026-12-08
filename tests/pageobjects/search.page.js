@@ -35,7 +35,7 @@ class SearchPage extends Page {
 	}
 
 	resultHighlight( title ) {
-		return $( `.mw-search-result:has(a[title="${ title }"]) .searchresult .searchmatch` );
+		return $( `.mw-search-result:has(a[title="${ title }"]) .searchresult .searchmatch-term` );
 	}
 
 	get selectNoNamespaces() {
