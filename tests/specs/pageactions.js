@@ -144,15 +144,15 @@ describe( 'Page actions', () => {
 
 	it( 'should purge a page through the purge action', async () => {
 		await apiClient.edit( name, content, 'create for purge' );
+
+		await PurgePage.open( name );
+		await expect( PurgePage.prompt ).toHaveText( 'Purge the cache of this page?' );
+		await PurgePage.purge( name );
 		const before = await pageInfo( name );
 		await browser.waitUntil(
 			async () => ( await pageInfo( name ) ).curtimestamp > before.touched,
 			{ timeoutMsg: 'server clock did not advance past page_touched' }
 		);
-
-		await PurgePage.open( name );
-		await expect( PurgePage.prompt ).toHaveText( 'Purge the cache of this page?' );
-		await PurgePage.purge( name );
 
 		await expect( PageViewPage.heading ).toHaveText( name );
 		await expect( PageViewPage.displayedContent ).toHaveText( content );
