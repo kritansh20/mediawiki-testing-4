@@ -108,7 +108,7 @@ describe( 'Watchlist actions', () => {
 	} );
 
 	it( 'should list and remove a watched page on Special:EditWatchlist', async () => {
-		await setWatched( adminApi, name, true );
+		await setWatched( otherApi, name, true );
 
 		await EditWatchlistPage.open( name );
 		await expect( EditWatchlistPage.title( name ) ).toExist();
