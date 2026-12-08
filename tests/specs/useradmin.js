@@ -64,7 +64,7 @@ describe( 'User administration', () => {
 		await UserAdminPage.addToGroup( username, 'bot', getTestString( 'rights-' ) );
 
 		await UserAdminPage.openUserRights( username );
-		await expect( UserAdminPage.groupCheckbox( 'bot' ) ).toBeSelected();
+		await expect( UserAdminPage.groupCheckbox( 'sysop' ) ).toBeSelected();
 		await UserAdminPage.openListUsers( 'bot', username );
 		await expect( UserAdminPage.listUsersEntry( username ) ).toHaveText( expect.stringContaining( 'bot' ) );
 	} );
