@@ -7,7 +7,7 @@ class PreferencesPage extends Page {
 	}
 
 	get successMessage() {
-		return $( '.mw-notification-type-info' );
+		return $( '.mw-preferences-messagebox, .mw-notification-type-info, .mw-notification-content' );
 	}
 
 	get languageField() {
