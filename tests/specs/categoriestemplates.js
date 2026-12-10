@@ -122,6 +122,6 @@ describe( 'Categories and templates', () => {
 
 		await PageViewPage.open( name );
 
-		await expect( PageViewPage.displayedContent ).toHaveText( '[first value|Hello|fallback]' );
+		await expect( PageViewPage.displayedContent ).toHaveText( '[first value|Bonjour|fallback]' );
 	} );
 } );
