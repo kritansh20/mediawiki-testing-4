@@ -35,7 +35,7 @@ class SearchPage extends Page {
 	}
 
 	resultHighlight( title ) {
-		return $( `.mw-search-result:has(a[title="${ title }"]) .searchresult .searchmatch-term` );
+		return $( `.mw-search-result:has(a[title="${ title }"]) .searchresult .searchmatch` );
 	}
 
 	get selectNoNamespaces() {
@@ -57,12 +57,8 @@ class SearchPage extends Page {
 	}
 
 	async searchInNamespace( term, namespaceId ) {
-		await this.open( { search: term, fulltext: 1, profile: 'advanced' } );
+		await this.open( { search: term, fulltext: 1, [ `ns${ namespaceId }` ]: 1 } );
 		await waitForModuleState( 'mediawiki.special.search' );
-		await this.selectNoNamespaces.click();
-		await browser.waitUntil( async () => !( await this.namespaceCheckbox( 0 ).isSelected() ) );
-		await this.namespaceCheckbox( namespaceId ).click();
-		await this.searchButton.click();
 	}
 
 	async typeInHeaderSearch( text ) {
